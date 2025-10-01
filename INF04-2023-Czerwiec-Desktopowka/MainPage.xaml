@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="INF04_2023_Czerwiec_Desktopowka.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <HorizontalStackLayout Spacing="25">
+                <VerticalStackLayout Spacing="20" RadioButtonGroup.GroupName="typeOfPackage">
+                    <Label Text="Rodzaj przesyłki" />
+
+                    <RadioButton x:Name="radio1" Content="Pocztówka" Value="1" IsChecked="True" CheckedChanged="radio_CheckedChanged" />
+                    <RadioButton x:Name="radio2" Content="List" Value="2" CheckedChanged="radio_CheckedChanged" />
+                    <RadioButton x:Name="radio3" Content="Paczka" Value="3" CheckedChanged="radio_CheckedChanged" />
+
+                    <Button Text="Sprawdź Cenę" x:Name="priceButton" Clicked="priceButton_Clicked" />
+
+                    <HorizontalStackLayout>
+                        <Image x:Name="imagePackage" WidthRequest="200" HeightRequest="200" Source="pocztowka.png" />
+                        <Label x:Name="displayPrice" FontSize="Large" Text="Cena: " />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout>
+                    <Label Text="Dane adresowe" />
+                    
+                    <Label Text="Ulica z numerem" />
+                    <Entry x:Name="street" />
+
+                    <Label Text="Kod pocztowy" />
+                    <Entry x:Name="postalCode" />
+
+                    <Label Text="Miasto" />
+                    <Entry x:Name="city" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+            <Button Text="Zatwierdź" x:Name="confirmButton" Clicked="confirmButton_Clicked" />
+            <Label Text="" x:Name="displayError" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
